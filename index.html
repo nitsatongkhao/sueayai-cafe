@@ -17,11 +17,12 @@
             font-size: calc(16px * var(--font-scale));
             -webkit-tap-highlight-color: transparent;
         }
-        .scaled-text-sm { font-size: calc(0.875rem * var(--font-scale)); }
-        .scaled-text-base { font-size: calc(1rem * var(--font-scale)); }
-        .scaled-text-lg { font-size: calc(1.125rem * var(--font-scale)); }
-        .scaled-text-xl { font-size: calc(1.25rem * var(--font-scale)); }
-        .scaled-text-2xl { font-size: calc(1.5rem * var(--font-scale)); }
+        .scaled-text-xs { font-size: calc(0.8rem * var(--font-scale)); }
+        .scaled-text-sm { font-size: calc(0.95rem * var(--font-scale)); }
+        .scaled-text-base { font-size: calc(1.05rem * var(--font-scale)); }
+        .scaled-text-lg { font-size: calc(1.2rem * var(--font-scale)); }
+        .scaled-text-xl { font-size: calc(1.4rem * var(--font-scale)); }
+        .scaled-text-2xl { font-size: calc(1.65rem * var(--font-scale)); }
 
         /* ซ่อน Scrollbar ของแท็บหมวดหมู่ */
         .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -47,29 +48,29 @@
 <body class="h-screen flex flex-col overflow-hidden">
 
     <!-- Header -->
-    <header class="bg-[#5d4037] text-[#fff8e1] px-4 py-2.5 flex items-center justify-between shadow-md shrink-0">
+    <header class="bg-[#5d4037] text-[#fff8e1] px-4 py-2.5 flex items-center justify-between shadow-md shrink-0 gap-2 flex-wrap">
         <div class="flex items-center gap-2">
             <span class="text-2xl">🐯</span>
             <div>
                 <h1 class="font-bold leading-tight scaled-text-lg">เสือใหญ่คาเฟ่ POS</h1>
-                <p class="text-xs opacity-80" id="current-date-display"></p>
+                <p class="scaled-text-xs opacity-80" id="current-date-display"></p>
             </div>
         </div>
         
-        <div class="flex items-center gap-2">
-            <!-- ปรับขนาดตัวอักษร -->
+        <div class="flex items-center gap-2 flex-wrap">
+            <!-- ปรับขนาดตัวอักษร (ใช้ได้ทุกหน้า รวมถึงหน้าประวัติบิล) -->
             <div class="flex items-center bg-[#4e342e] rounded-lg p-1 gap-1 border border-[#795548]">
-                <button onclick="changeFontSize(-0.1)" class="px-2.5 py-1 bg-[#6d4c41] hover:bg-[#8d6e63] rounded text-sm font-bold" title="ลดขนาดตัวอักษร">ก-</button>
-                <span class="text-xs px-1 hidden sm:inline">ขนาด</span>
-                <button onclick="changeFontSize(0.1)" class="px-2.5 py-1 bg-[#6d4c41] hover:bg-[#8d6e63] rounded text-base font-bold" title="เพิ่มขนาดตัวอักษร">ก+</button>
+                <button onclick="changeFontSize(-0.1)" class="px-2.5 py-1 bg-[#6d4c41] hover:bg-[#8d6e63] rounded scaled-text-sm font-bold" title="ลดขนาดตัวอักษร">ก-</button>
+                <span class="scaled-text-xs px-1 font-semibold" id="font-scale-label">100%</span>
+                <button onclick="changeFontSize(0.1)" class="px-2.5 py-1 bg-[#6d4c41] hover:bg-[#8d6e63] rounded scaled-text-base font-bold" title="เพิ่มขนาดตัวอักษร">ก+</button>
             </div>
 
             <!-- เมนูนำทาง -->
-            <nav class="flex gap-1.5">
-                <button onclick="switchTab('pos')" id="nav-pos" class="px-3 py-1.5 rounded-lg font-semibold bg-[#ffca28] text-[#3e2723] text-sm">หน้าร้าน</button>
-                <button onclick="switchTab('history')" id="nav-history" class="px-3 py-1.5 rounded-lg font-semibold bg-[#795548] hover:bg-[#8d6e63] text-white text-sm">ประวัติบิล</button>
-                <button onclick="switchTab('report')" id="nav-report" class="px-3 py-1.5 rounded-lg font-semibold bg-[#795548] hover:bg-[#8d6e63] text-white text-sm">รายรับวัน</button>
-                <button onclick="switchTab('manage')" id="nav-manage" class="px-3 py-1.5 rounded-lg font-semibold bg-[#795548] hover:bg-[#8d6e63] text-white text-sm">จัดการเมนู</button>
+            <nav class="flex gap-1.5 flex-wrap">
+                <button onclick="switchTab('pos')" id="nav-pos" class="px-3 py-1.5 rounded-lg font-semibold bg-[#ffca28] text-[#3e2723] scaled-text-sm">หน้าร้าน</button>
+                <button onclick="switchTab('history')" id="nav-history" class="px-3 py-1.5 rounded-lg font-semibold bg-[#795548] hover:bg-[#8d6e63] text-white scaled-text-sm">ประวัติบิล</button>
+                <button onclick="switchTab('report')" id="nav-report" class="px-3 py-1.5 rounded-lg font-semibold bg-[#795548] hover:bg-[#8d6e63] text-white scaled-text-sm">รายรับวัน</button>
+                <button onclick="switchTab('manage')" id="nav-manage" class="px-3 py-1.5 rounded-lg font-semibold bg-[#795548] hover:bg-[#8d6e63] text-white scaled-text-sm">จัดการเมนู</button>
             </nav>
         </div>
     </header>
@@ -100,15 +101,15 @@
                 <div class="p-3 bg-[#fff8e1] border-b border-[#d7ccc8] flex justify-between items-center shrink-0">
                     <div>
                         <span class="font-bold scaled-text-base" id="cart-title">รายการสั่งซื้อ</span>
-                        <span id="editing-bill-badge" class="hidden ml-2 px-2 py-0.5 bg-red-600 text-white text-xs rounded-full">กำลังแก้บิล</span>
+                        <span id="editing-bill-badge" class="hidden ml-2 px-2 py-0.5 bg-red-600 text-white scaled-text-xs rounded-full">กำลังแก้บิล</span>
                     </div>
-                    <button onclick="clearCart()" class="text-xs text-red-600 hover:underline font-semibold">ล้างทั้งหมด</button>
+                    <button onclick="clearCart()" class="scaled-text-xs text-red-600 hover:underline font-semibold">ล้างทั้งหมด</button>
                 </div>
 
                 <!-- ทานที่ร้าน / กลับบ้าน -->
                 <div class="p-2 flex gap-2 border-b border-[#eee] shrink-0">
-                    <button onclick="setOrderType('ทานที่ร้าน')" id="btn-dinein" class="flex-1 py-1.5 rounded-lg font-semibold text-sm bg-[#5d4037] text-white">ทานที่ร้าน</button>
-                    <button onclick="setOrderType('กลับบ้าน')" id="btn-takeaway" class="flex-1 py-1.5 rounded-lg font-semibold text-sm bg-gray-200 text-gray-700">กลับบ้าน</button>
+                    <button onclick="setOrderType('ทานที่ร้าน')" id="btn-dinein" class="flex-1 py-1.5 rounded-lg font-semibold scaled-text-sm bg-[#5d4037] text-white">ทานที่ร้าน</button>
+                    <button onclick="setOrderType('กลับบ้าน')" id="btn-takeaway" class="flex-1 py-1.5 rounded-lg font-semibold scaled-text-sm bg-gray-200 text-gray-700">กลับบ้าน</button>
                 </div>
 
                 <!-- รายการในตะกร้า -->
@@ -134,9 +135,14 @@
         <section id="tab-history" class="hidden flex-1 flex flex-col w-full h-full overflow-hidden p-4 bg-[#f8f5f0]">
             <div class="flex flex-wrap justify-between items-center gap-2 mb-3 shrink-0">
                 <h2 class="font-bold scaled-text-xl">ประวัติการสั่งซื้อ</h2>
-                <div class="flex items-center gap-2">
-                    <label class="text-sm font-semibold">เลือกวันที่:</label>
-                    <input type="date" id="history-date-filter" onchange="renderHistory()" class="border border-[#d7ccc8] rounded-lg px-3 py-1.5 bg-white text-sm">
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex items-center bg-white rounded-xl p-1 gap-1 border border-[#d7ccc8] shadow-sm">
+                        <button onclick="changeFontSize(-0.1)" class="px-3 py-1 bg-[#efebe9] hover:bg-[#d7ccc8] rounded-lg scaled-text-base font-bold text-[#3e2723]">ก-</button>
+                        <span class="scaled-text-sm px-1.5 font-semibold text-[#5d4037]" id="history-font-label">100%</span>
+                        <button onclick="changeFontSize(0.1)" class="px-3 py-1 bg-[#efebe9] hover:bg-[#d7ccc8] rounded-lg scaled-text-lg font-bold text-[#3e2723]">ก+</button>
+                    </div>
+                    <label class="scaled-text-sm font-semibold">เลือกวันที่:</label>
+                    <input type="date" id="history-date-filter" onchange="renderHistory()" class="border border-[#d7ccc8] rounded-lg px-3 py-1.5 bg-white scaled-text-sm">
                 </div>
             </div>
             <div id="history-list" class="flex-1 overflow-y-auto space-y-3 pb-6"></div>
@@ -147,11 +153,11 @@
             <div class="flex flex-wrap justify-between items-center gap-2 mb-3 shrink-0 no-print">
                 <h2 class="font-bold scaled-text-xl">สรุปรายรับรายวัน</h2>
                 <div class="flex flex-wrap items-center gap-2">
-                    <input type="date" id="report-date-filter" onchange="renderReport()" class="border border-[#d7ccc8] rounded-lg px-3 py-1.5 bg-white text-sm">
-                    <button onclick="toggleItemSummary()" id="btn-toggle-items" class="px-4 py-1.5 bg-[#0277bd] hover:bg-[#01579b] text-white font-semibold rounded-lg text-sm">
+                    <input type="date" id="report-date-filter" onchange="renderReport()" class="border border-[#d7ccc8] rounded-lg px-3 py-1.5 bg-white scaled-text-sm">
+                    <button onclick="toggleItemSummary()" id="btn-toggle-items" class="px-4 py-1.5 bg-[#0277bd] hover:bg-[#01579b] text-white font-semibold rounded-lg scaled-text-sm">
                         ดูรายการสินค้าที่ขายได้
                     </button>
-                    <button onclick="window.print()" class="px-4 py-1.5 bg-[#c62828] hover:bg-[#8e0000] text-white font-semibold rounded-lg text-sm">
+                    <button onclick="window.print()" class="px-4 py-1.5 bg-[#c62828] hover:bg-[#8e0000] text-white font-semibold rounded-lg scaled-text-sm">
                         เซฟเป็น PDF / พิมพ์
                     </button>
                 </div>
@@ -160,33 +166,33 @@
             <div class="flex-1 overflow-y-auto pb-8">
                 <div id="print-area" class="bg-white rounded-2xl shadow p-5 border border-[#d7ccc8] max-w-4xl mx-auto">
                     <div class="text-center border-b pb-3 mb-4">
-                        <h3 class="font-bold text-2xl">เสือใหญ่คาเฟ่ - สรุปรายรับประจำวัน</h3>
-                        <p class="text-gray-600 mt-1" id="report-date-label"></p>
+                        <h3 class="font-bold scaled-text-2xl">เสือใหญ่คาเฟ่ - สรุปรายรับประจำวัน</h3>
+                        <p class="text-gray-600 mt-1 scaled-text-base" id="report-date-label"></p>
                     </div>
 
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
                         <div class="p-3 bg-[#fff8e1] rounded-xl border border-[#ffe082]">
-                            <p class="text-xs text-gray-600">จำนวนบิลทั้งหมด</p>
-                            <p class="font-bold text-xl mt-1" id="rep-bills">0 บิล</p>
+                            <p class="scaled-text-xs text-gray-600">จำนวนบิลทั้งหมด</p>
+                            <p class="font-bold scaled-text-xl mt-1" id="rep-bills">0 บิล</p>
                         </div>
                         <div class="p-3 bg-[#e3f2fd] rounded-xl border border-[#90caf9]">
-                            <p class="text-xs text-gray-600">ยอดขายก่อนลด</p>
-                            <p class="font-bold text-xl mt-1" id="rep-subtotal">0 ฿</p>
+                            <p class="scaled-text-xs text-gray-600">ยอดขายก่อนลด</p>
+                            <p class="font-bold scaled-text-xl mt-1" id="rep-subtotal">0 ฿</p>
                         </div>
                         <div class="p-3 bg-[#ffebee] rounded-xl border border-[#ef9a9a]">
-                            <p class="text-xs text-gray-600">ส่วนลดรวม</p>
-                            <p class="font-bold text-xl mt-1 text-red-600" id="rep-discount">0 ฿</p>
+                            <p class="scaled-text-xs text-gray-600">ส่วนลดรวม</p>
+                            <p class="font-bold scaled-text-xl mt-1 text-red-600" id="rep-discount">0 ฿</p>
                         </div>
                         <div class="p-3 bg-[#e8f5e9] rounded-xl border border-[#a5d6a7]">
-                            <p class="text-xs text-gray-600">ยอดสุทธิคงเหลือ</p>
-                            <p class="font-bold text-xl mt-1 text-green-700" id="rep-net">0 ฿</p>
+                            <p class="scaled-text-xs text-gray-600">ยอดสุทธิคงเหลือ</p>
+                            <p class="font-bold scaled-text-xl mt-1 text-green-700" id="rep-net">0 ฿</p>
                         </div>
                     </div>
 
                     <!-- ตารางสรุปสินค้าที่ขายได้ (กดเปิด/ปิดได้) -->
                     <div id="report-items-section" class="hidden mt-4">
-                        <h4 class="font-bold text-lg mb-2 border-b pb-1">สรุปรายการสินค้าที่ขายได้วันนี้</h4>
-                        <table class="w-full text-left border-collapse">
+                        <h4 class="font-bold scaled-text-lg mb-2 border-b pb-1">สรุปรายการสินค้าที่ขายได้วันนี้</h4>
+                        <table class="w-full text-left border-collapse scaled-text-base">
                             <thead>
                                 <tr class="bg-gray-100 border-b">
                                     <th class="py-2 px-2">รายการสินค้า</th>
@@ -205,7 +211,7 @@
         <section id="tab-manage" class="hidden flex-1 flex flex-col w-full h-full overflow-hidden p-4 bg-[#f8f5f0]">
             <div class="flex flex-wrap justify-between items-center gap-2 mb-3 shrink-0">
                 <h2 class="font-bold scaled-text-xl">จัดการเมนูร้าน</h2>
-                <button onclick="openAddMenuModal()" class="px-4 py-2 bg-[#2e7d32] hover:bg-[#1b5e20] text-white font-bold rounded-xl shadow text-sm">
+                <button onclick="openAddMenuModal()" class="px-4 py-2 bg-[#2e7d32] hover:bg-[#1b5e20] text-white font-bold rounded-xl shadow scaled-text-sm">
                     + เพิ่มเมนูใหม่
                 </button>
             </div>
@@ -223,15 +229,15 @@
     <div id="modal-sweetness" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
         <div class="bg-white rounded-2xl p-5 w-full max-w-sm shadow-xl">
             <h3 class="font-bold scaled-text-lg mb-1" id="sweet-item-name"></h3>
-            <p class="text-sm text-gray-600 mb-4" id="sweet-item-price"></p>
-            <p class="font-semibold mb-2">เลือกระดับความหวาน:</p>
+            <p class="scaled-text-sm text-gray-600 mb-4" id="sweet-item-price"></p>
+            <p class="font-semibold mb-2 scaled-text-base">เลือกระดับความหวาน:</p>
             <div class="grid grid-cols-2 gap-2 mb-4">
-                <button onclick="confirmSweetness('หวาน 0%')" class="py-3 bg-[#f5f5f5] hover:bg-[#ffca28] rounded-xl font-bold border">หวาน 0%</button>
-                <button onclick="confirmSweetness('หวาน 25%')" class="py-3 bg-[#f5f5f5] hover:bg-[#ffca28] rounded-xl font-bold border">หวาน 25%</button>
-                <button onclick="confirmSweetness('หวาน 50%')" class="py-3 bg-[#f5f5f5] hover:bg-[#ffca28] rounded-xl font-bold border">หวาน 50%</button>
-                <button onclick="confirmSweetness('หวาน 100%')" class="py-3 bg-[#ffca28] hover:bg-[#ffb300] rounded-xl font-bold border">หวาน 100%</button>
+                <button onclick="confirmSweetness('หวาน 0%')" class="py-3 bg-[#f5f5f5] hover:bg-[#ffca28] rounded-xl font-bold border scaled-text-base">หวาน 0%</button>
+                <button onclick="confirmSweetness('หวาน 25%')" class="py-3 bg-[#f5f5f5] hover:bg-[#ffca28] rounded-xl font-bold border scaled-text-base">หวาน 25%</button>
+                <button onclick="confirmSweetness('หวาน 50%')" class="py-3 bg-[#f5f5f5] hover:bg-[#ffca28] rounded-xl font-bold border scaled-text-base">หวาน 50%</button>
+                <button onclick="confirmSweetness('หวาน 100%')" class="py-3 bg-[#ffca28] hover:bg-[#ffb300] rounded-xl font-bold border scaled-text-base">หวาน 100%</button>
             </div>
-            <button onclick="closeModal('modal-sweetness')" class="w-full py-2.5 bg-gray-200 rounded-xl font-semibold">ยกเลิก</button>
+            <button onclick="closeModal('modal-sweetness')" class="w-full py-2.5 bg-gray-200 rounded-xl font-semibold scaled-text-base">ยกเลิก</button>
         </div>
     </div>
 
@@ -241,17 +247,17 @@
             <h3 class="font-bold scaled-text-lg mb-3" id="custom-modal-title">เพิ่มรายการนอกเมนู</h3>
             <div class="space-y-3 mb-4">
                 <div>
-                    <label class="block text-sm font-semibold mb-1">ชื่อเมนู</label>
-                    <input type="text" id="custom-name-input" placeholder="เช่น ขนมปังปิ้ง, กะเพราหมูกรอบ" class="w-full border border-gray-300 rounded-xl px-3 py-2">
+                    <label class="block scaled-text-sm font-semibold mb-1">ชื่อเมนู</label>
+                    <input type="text" id="custom-name-input" placeholder="เช่น ขนมปังปิ้ง, กะเพราหมูกรอบ" class="w-full border border-gray-300 rounded-xl px-3 py-2 scaled-text-base">
                 </div>
                 <div>
-                    <label class="block text-sm font-semibold mb-1">ราคา (บาท)</label>
-                    <input type="number" id="custom-price-input" placeholder="0" class="w-full border border-gray-300 rounded-xl px-3 py-2">
+                    <label class="block scaled-text-sm font-semibold mb-1">ราคา (บาท)</label>
+                    <input type="number" id="custom-price-input" placeholder="0" class="w-full border border-gray-300 rounded-xl px-3 py-2 scaled-text-base">
                 </div>
             </div>
             <div class="flex gap-2">
-                <button onclick="closeModal('modal-custom-item')" class="flex-1 py-2.5 bg-gray-200 rounded-xl font-semibold">ยกเลิก</button>
-                <button onclick="confirmCustomItem()" class="flex-1 py-2.5 bg-[#2e7d32] text-white rounded-xl font-bold">เพิ่มลงตะกร้า</button>
+                <button onclick="closeModal('modal-custom-item')" class="flex-1 py-2.5 bg-gray-200 rounded-xl font-semibold scaled-text-base">ยกเลิก</button>
+                <button onclick="confirmCustomItem()" class="flex-1 py-2.5 bg-[#2e7d32] text-white rounded-xl font-bold scaled-text-base">เพิ่มลงตะกร้า</button>
             </div>
         </div>
     </div>
@@ -260,24 +266,24 @@
     <div id="modal-half-pizza" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
         <div class="bg-white rounded-2xl p-5 w-full max-w-md shadow-xl">
             <h3 class="font-bold scaled-text-lg mb-1">🍕 สั่งพิซซ่าครึ่งหน้า</h3>
-            <p class="text-xs text-gray-500 mb-4">ระบบจะคิดราคาตามหน้าที่แพงที่สุดในถาดนั้นอัตโนมัติ</p>
+            <p class="scaled-text-xs text-gray-500 mb-4">ระบบจะคิดราคาตามหน้าที่แพงที่สุดในถาดนั้นอัตโนมัติ</p>
             <div class="space-y-3 mb-4">
                 <div>
-                    <label class="block text-sm font-semibold mb-1">เลือกหน้าที่ 1</label>
-                    <select id="pizza-half-1" onchange="updateHalfPizzaPrice()" class="w-full border border-gray-300 rounded-xl px-3 py-2 bg-white"></select>
+                    <label class="block scaled-text-sm font-semibold mb-1">เลือกหน้าที่ 1</label>
+                    <select id="pizza-half-1" onchange="updateHalfPizzaPrice()" class="w-full border border-gray-300 rounded-xl px-3 py-2 bg-white scaled-text-base"></select>
                 </div>
                 <div>
-                    <label class="block text-sm font-semibold mb-1">เลือกหน้าที่ 2</label>
-                    <select id="pizza-half-2" onchange="updateHalfPizzaPrice()" class="w-full border border-gray-300 rounded-xl px-3 py-2 bg-white"></select>
+                    <label class="block scaled-text-sm font-semibold mb-1">เลือกหน้าที่ 2</label>
+                    <select id="pizza-half-2" onchange="updateHalfPizzaPrice()" class="w-full border border-gray-300 rounded-xl px-3 py-2 bg-white scaled-text-base"></select>
                 </div>
                 <div class="p-3 bg-[#fff3e0] rounded-xl text-center border border-[#ffcc80]">
-                    <span class="text-sm">ราคาสุทธิถาดนี้: </span>
-                    <span class="font-bold text-xl text-[#e65100]" id="half-pizza-price">0 บาท</span>
+                    <span class="scaled-text-sm">ราคาสุทธิถาดนี้: </span>
+                    <span class="font-bold scaled-text-xl text-[#e65100]" id="half-pizza-price">0 บาท</span>
                 </div>
             </div>
             <div class="flex gap-2">
-                <button onclick="closeModal('modal-half-pizza')" class="flex-1 py-2.5 bg-gray-200 rounded-xl font-semibold">ยกเลิก</button>
-                <button onclick="confirmHalfPizza()" class="flex-1 py-2.5 bg-[#e65100] text-white rounded-xl font-bold">เพิ่มลงตะกร้า</button>
+                <button onclick="closeModal('modal-half-pizza')" class="flex-1 py-2.5 bg-gray-200 rounded-xl font-semibold scaled-text-base">ยกเลิก</button>
+                <button onclick="confirmHalfPizza()" class="flex-1 py-2.5 bg-[#e65100] text-white rounded-xl font-bold scaled-text-base">เพิ่มลงตะกร้า</button>
             </div>
         </div>
     </div>
@@ -288,39 +294,39 @@
             <h3 class="font-bold scaled-text-xl mb-3 text-center border-b pb-2">ชำระเงิน</h3>
             
             <div class="space-y-3">
-                <div class="flex justify-between text-base">
+                <div class="flex justify-between scaled-text-base">
                     <span>ยอดรวมสินค้า:</span>
                     <span class="font-bold" id="chk-subtotal">0 บาท</span>
                 </div>
                 <div class="flex justify-between items-center">
-                    <label class="font-semibold">ส่วนลด (บาท):</label>
-                    <input type="number" id="chk-discount" value="0" min="0" oninput="calcCheckout()" class="w-28 border border-gray-300 rounded-lg px-3 py-1.5 text-right font-bold text-red-600">
+                    <label class="font-semibold scaled-text-base">ส่วนลด (บาท):</label>
+                    <input type="number" id="chk-discount" value="0" min="0" oninput="calcCheckout()" class="w-28 border border-gray-300 rounded-lg px-3 py-1.5 text-right font-bold text-red-600 scaled-text-base">
                 </div>
                 <div class="flex justify-between items-center bg-[#fff8e1] p-3 rounded-xl border border-[#ffe082]">
-                    <span class="font-bold text-lg">ยอดสุทธิต้องจ่าย:</span>
-                    <span class="font-bold text-2xl text-[#e65100]" id="chk-net">0 บาท</span>
+                    <span class="font-bold scaled-text-lg">ยอดสุทธิต้องจ่าย:</span>
+                    <span class="font-bold scaled-text-2xl text-[#e65100]" id="chk-net">0 บาท</span>
                 </div>
 
                 <div>
-                    <p class="text-sm font-semibold mb-1.5">ลูกค้าจ่ายเงิน:</p>
+                    <p class="scaled-text-sm font-semibold mb-1.5">ลูกค้าจ่ายเงิน:</p>
                     <div class="grid grid-cols-4 gap-2 mb-2">
-                        <button onclick="setQuickCash('exact')" class="py-2 bg-[#e8f5e9] hover:bg-[#c8e6c9] border border-[#a5d6a7] rounded-lg font-bold text-sm">พอดี</button>
-                        <button onclick="setQuickCash(100)" class="py-2 bg-gray-100 hover:bg-gray-200 border rounded-lg font-bold text-sm">100</button>
-                        <button onclick="setQuickCash(500)" class="py-2 bg-gray-100 hover:bg-gray-200 border rounded-lg font-bold text-sm">500</button>
-                        <button onclick="setQuickCash(1000)" class="py-2 bg-gray-100 hover:bg-gray-200 border rounded-lg font-bold text-sm">1,000</button>
+                        <button onclick="setQuickCash('exact')" class="py-2 bg-[#e8f5e9] hover:bg-[#c8e6c9] border border-[#a5d6a7] rounded-lg font-bold scaled-text-sm">พอดี</button>
+                        <button onclick="setQuickCash(100)" class="py-2 bg-gray-100 hover:bg-gray-200 border rounded-lg font-bold scaled-text-sm">100</button>
+                        <button onclick="setQuickCash(500)" class="py-2 bg-gray-100 hover:bg-gray-200 border rounded-lg font-bold scaled-text-sm">500</button>
+                        <button onclick="setQuickCash(1000)" class="py-2 bg-gray-100 hover:bg-gray-200 border rounded-lg font-bold scaled-text-sm">1,000</button>
                     </div>
-                    <input type="number" id="chk-received" placeholder="พิมพ์จำนวนเงินที่รับมา" oninput="calcCheckout()" class="w-full border-2 border-[#5d4037] rounded-xl px-3 py-2 text-right font-bold text-xl">
+                    <input type="number" id="chk-received" placeholder="พิมพ์จำนวนเงินที่รับมา" oninput="calcCheckout()" class="w-full border-2 border-[#5d4037] rounded-xl px-3 py-2 text-right font-bold scaled-text-xl">
                 </div>
 
                 <div class="flex justify-between items-center p-3 rounded-xl bg-gray-50 border">
-                    <span class="font-bold">เงินทอน:</span>
-                    <span class="font-bold text-2xl text-blue-700" id="chk-change">0 บาท</span>
+                    <span class="font-bold scaled-text-base">เงินทอน:</span>
+                    <span class="font-bold scaled-text-2xl text-blue-700" id="chk-change">0 บาท</span>
                 </div>
             </div>
 
             <div class="flex gap-2 mt-5">
-                <button onclick="closeModal('modal-checkout')" class="flex-1 py-3 bg-gray-200 rounded-xl font-bold">ยกเลิก</button>
-                <button onclick="completeOrder()" class="flex-1 py-3 bg-[#2e7d32] hover:bg-[#1b5e20] text-white rounded-xl font-bold text-lg">ยืนยันรับเงิน</button>
+                <button onclick="closeModal('modal-checkout')" class="flex-1 py-3 bg-gray-200 rounded-xl font-bold scaled-text-base">ยกเลิก</button>
+                <button onclick="completeOrder()" class="flex-1 py-3 bg-[#2e7d32] hover:bg-[#1b5e20] text-white rounded-xl font-bold scaled-text-lg">ยืนยันรับเงิน</button>
             </div>
         </div>
     </div>
@@ -332,25 +338,25 @@
             <input type="hidden" id="edit-menu-id">
             <div class="space-y-3 mb-4">
                 <div>
-                    <label class="block text-sm font-semibold mb-1">หมวดหมู่</label>
-                    <select id="edit-menu-cat" class="w-full border border-gray-300 rounded-xl px-3 py-2 bg-white"></select>
+                    <label class="block scaled-text-sm font-semibold mb-1">หมวดหมู่</label>
+                    <select id="edit-menu-cat" class="w-full border border-gray-300 rounded-xl px-3 py-2 bg-white scaled-text-base"></select>
                 </div>
                 <div>
-                    <label class="block text-sm font-semibold mb-1">ชื่อเมนู</label>
-                    <input type="text" id="edit-menu-name" class="w-full border border-gray-300 rounded-xl px-3 py-2">
+                    <label class="block scaled-text-sm font-semibold mb-1">ชื่อเมนู</label>
+                    <input type="text" id="edit-menu-name" class="w-full border border-gray-300 rounded-xl px-3 py-2 scaled-text-base">
                 </div>
                 <div>
-                    <label class="block text-sm font-semibold mb-1">ราคา (บาท)</label>
-                    <input type="number" id="edit-menu-price" class="w-full border border-gray-300 rounded-xl px-3 py-2">
+                    <label class="block scaled-text-sm font-semibold mb-1">ราคา (บาท)</label>
+                    <input type="number" id="edit-menu-price" class="w-full border border-gray-300 rounded-xl px-3 py-2 scaled-text-base">
                 </div>
                 <div class="flex items-center gap-2">
                     <input type="checkbox" id="edit-menu-sweet" class="w-4 h-4">
-                    <label for="edit-menu-sweet" class="text-sm font-semibold">มีตัวเลือกความหวาน (0%, 25%, 50%, 100%)</label>
+                    <label for="edit-menu-sweet" class="scaled-text-sm font-semibold">มีตัวเลือกความหวาน (0%, 25%, 50%, 100%)</label>
                 </div>
             </div>
             <div class="flex gap-2">
-                <button onclick="closeModal('modal-menu-form')" class="flex-1 py-2.5 bg-gray-200 rounded-xl font-semibold">ยกเลิก</button>
-                <button onclick="saveMenuItem()" class="flex-1 py-2.5 bg-[#2e7d32] text-white rounded-xl font-bold">บันทึก</button>
+                <button onclick="closeModal('modal-menu-form')" class="flex-1 py-2.5 bg-gray-200 rounded-xl font-semibold scaled-text-base">ยกเลิก</button>
+                <button onclick="saveMenuItem()" class="flex-1 py-2.5 bg-[#2e7d32] text-white rounded-xl font-bold scaled-text-base">บันทึก</button>
             </div>
         </div>
     </div>
@@ -488,10 +494,19 @@
             localStorage.setItem('sy_orders', JSON.stringify(orders));
         }
 
+        function updateFontScaleLabels() {
+            const pct = `${Math.round(fontScale * 100)}%`;
+            const headerLabel = document.getElementById('font-scale-label');
+            const historyLabel = document.getElementById('history-font-label');
+            if (headerLabel) headerLabel.textContent = pct;
+            if (historyLabel) historyLabel.textContent = pct;
+        }
+
         function changeFontSize(delta) {
-            fontScale = Math.min(1.6, Math.max(0.8, +(fontScale + delta).toFixed(1)));
+            fontScale = Math.min(1.8, Math.max(0.8, +(fontScale + delta).toFixed(1)));
             document.documentElement.style.setProperty('--font-scale', fontScale);
             localStorage.setItem('sy_font_scale', fontScale);
+            updateFontScaleLabels();
         }
 
         function closeModal(id) {
@@ -501,6 +516,7 @@
         // ---------------- Init ----------------
         function init() {
             document.documentElement.style.setProperty('--font-scale', fontScale);
+            updateFontScaleLabels();
             const today = getTodayStr();
             document.getElementById('current-date-display').textContent = new Date().toLocaleDateString('th-TH', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
             document.getElementById('history-date-filter').value = today;
@@ -520,10 +536,10 @@
             ['pos', 'history', 'report', 'manage'].forEach(t => {
                 document.getElementById(`tab-${t}`).classList.add('hidden');
                 const btn = document.getElementById(`nav-${t}`);
-                btn.className = 'px-3 py-1.5 rounded-lg font-semibold bg-[#795548] hover:bg-[#8d6e63] text-white text-sm';
+                btn.className = 'px-3 py-1.5 rounded-lg font-semibold bg-[#795548] hover:bg-[#8d6e63] text-white scaled-text-sm';
             });
             document.getElementById(`tab-${tab}`).classList.remove('hidden');
-            document.getElementById(`nav-${tab}`).className = 'px-3 py-1.5 rounded-lg font-semibold bg-[#ffca28] text-[#3e2723] text-sm';
+            document.getElementById(`nav-${tab}`).className = 'px-3 py-1.5 rounded-lg font-semibold bg-[#ffca28] text-[#3e2723] scaled-text-sm';
 
             if (tab === 'history') renderHistory();
             if (tab === 'report') renderReport();
@@ -563,7 +579,7 @@
                     <span class="font-bold text-[#3e2723] scaled-text-base leading-snug">${item.name}</span>
                     <div class="flex justify-between items-end mt-2 w-full">
                         <span class="font-bold text-[#e65100] scaled-text-lg">${item.isCustom ? 'กรอกเอง' : item.price + ' ฿'}</span>
-                        ${item.hasSweet ? '<span class="text-xs px-1.5 py-0.5 bg-[#efebe9] rounded text-[#5d4037]">เลือกหวาน</span>' : ''}
+                        ${item.hasSweet ? '<span class="scaled-text-xs px-1.5 py-0.5 bg-[#efebe9] rounded text-[#5d4037]">เลือกหวาน</span>' : ''}
                     </div>
                 </button>
             `).join('');
@@ -646,8 +662,8 @@
         // ---------------- Cart ----------------
         function setOrderType(type) {
             orderType = type;
-            document.getElementById('btn-dinein').className = type === 'ทานที่ร้าน' ? 'flex-1 py-1.5 rounded-lg font-semibold text-sm bg-[#5d4037] text-white' : 'flex-1 py-1.5 rounded-lg font-semibold text-sm bg-gray-200 text-gray-700';
-            document.getElementById('btn-takeaway').className = type === 'กลับบ้าน' ? 'flex-1 py-1.5 rounded-lg font-semibold text-sm bg-[#5d4037] text-white' : 'flex-1 py-1.5 rounded-lg font-semibold text-sm bg-gray-200 text-gray-700';
+            document.getElementById('btn-dinein').className = type === 'ทานที่ร้าน' ? 'flex-1 py-1.5 rounded-lg font-semibold scaled-text-sm bg-[#5d4037] text-white' : 'flex-1 py-1.5 rounded-lg font-semibold scaled-text-sm bg-gray-200 text-gray-700';
+            document.getElementById('btn-takeaway').className = type === 'กลับบ้าน' ? 'flex-1 py-1.5 rounded-lg font-semibold scaled-text-sm bg-[#5d4037] text-white' : 'flex-1 py-1.5 rounded-lg font-semibold scaled-text-sm bg-gray-200 text-gray-700';
         }
 
         function addToCart(name, price, note) {
@@ -683,12 +699,12 @@
                     <div class="bg-[#fafafa] border border-[#eee] rounded-xl p-2 flex justify-between items-center gap-2">
                         <div class="flex-1 min-w-0">
                             <p class="font-bold truncate scaled-text-sm">${item.name}</p>
-                            <p class="text-xs text-gray-500">${item.note ? item.note + ' • ' : ''}${item.price} ฿</p>
+                            <p class="scaled-text-xs text-gray-500">${item.note ? item.note + ' • ' : ''}${item.price} ฿</p>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <button onclick="updateCartQty(${idx}, -1)" class="w-7 h-7 bg-red-100 text-red-700 font-bold rounded-lg">-</button>
+                            <button onclick="updateCartQty(${idx}, -1)" class="w-7 h-7 bg-red-100 text-red-700 font-bold rounded-lg scaled-text-sm">-</button>
                             <span class="w-5 text-center font-bold scaled-text-sm">${item.qty}</span>
-                            <button onclick="updateCartQty(${idx}, 1)" class="w-7 h-7 bg-green-100 text-green-700 font-bold rounded-lg">+</button>
+                            <button onclick="updateCartQty(${idx}, 1)" class="w-7 h-7 bg-green-100 text-green-700 font-bold rounded-lg scaled-text-sm">+</button>
                         </div>
                     </div>
                 `).join('');
@@ -737,13 +753,13 @@
             const changeEl = document.getElementById('chk-change');
             if (received === 0) {
                 changeEl.textContent = '0 บาท';
-                changeEl.className = 'font-bold text-2xl text-gray-500';
+                changeEl.className = 'font-bold scaled-text-2xl text-gray-500';
             } else if (change < 0) {
                 changeEl.textContent = `เงินขาด ${Math.abs(change).toLocaleString()} บาท`;
-                changeEl.className = 'font-bold text-xl text-red-600';
+                changeEl.className = 'font-bold scaled-text-xl text-red-600';
             } else {
                 changeEl.textContent = `${change.toLocaleString()} บาท`;
-                changeEl.className = 'font-bold text-2xl text-blue-700';
+                changeEl.className = 'font-bold scaled-text-2xl text-blue-700';
             }
         }
 
@@ -806,7 +822,7 @@
             const filtered = orders.filter(o => o.date === filterDate);
 
             if (filtered.length === 0) {
-                list.innerHTML = `<div class="bg-white rounded-xl p-8 text-center text-gray-400 border">ไม่มีประวัติการสั่งซื้อในวันที่เลือก</div>`;
+                list.innerHTML = `<div class="bg-white rounded-xl p-8 text-center text-gray-400 border scaled-text-base">ไม่มีประวัติการสั่งซื้อในวันที่เลือก</div>`;
                 return;
             }
 
@@ -815,25 +831,25 @@
                     <div class="flex flex-wrap justify-between items-center border-b pb-2 mb-2 gap-2">
                         <div>
                             <span class="font-bold text-[#5d4037] scaled-text-lg">บิลที่ #${bill.billNo}</span>
-                            <span class="ml-2 text-xs px-2 py-0.5 rounded-full ${bill.orderType === 'ทานที่ร้าน' ? 'bg-blue-100 text-blue-800' : 'bg-orange-100 text-orange-800'}">${bill.orderType}</span>
-                            <span class="ml-2 text-sm text-gray-500">เวลา ${bill.time} น.</span>
+                            <span class="ml-2 px-2 py-0.5 rounded-full scaled-text-xs ${bill.orderType === 'ทานที่ร้าน' ? 'bg-blue-100 text-blue-800' : 'bg-orange-100 text-orange-800'}">${bill.orderType}</span>
+                            <span class="ml-2 text-gray-500 scaled-text-sm">เวลา ${bill.time} น.</span>
                         </div>
                         <div class="flex gap-2">
-                            <button onclick="editBill('${bill.id}')" class="px-3 py-1 bg-[#ffca28] hover:bg-[#ffb300] text-[#3e2723] rounded-lg text-sm font-bold">แก้ไข/เพิ่มลดเมนู</button>
-                            <button onclick="deleteBill('${bill.id}')" class="px-3 py-1 bg-red-100 hover:bg-red-200 text-red-700 rounded-lg text-sm font-bold">ลบบิล</button>
+                            <button onclick="editBill('${bill.id}')" class="px-3 py-1 bg-[#ffca28] hover:bg-[#ffb300] text-[#3e2723] rounded-lg scaled-text-sm font-bold">แก้ไข/เพิ่มลดเมนู</button>
+                            <button onclick="deleteBill('${bill.id}')" class="px-3 py-1 bg-red-100 hover:bg-red-200 text-red-700 rounded-lg scaled-text-sm font-bold">ลบบิล</button>
                         </div>
                     </div>
-                    <ul class="space-y-1 text-sm mb-3">
+                    <ul class="space-y-1 scaled-text-base mb-3">
                         ${bill.items.map(i => `
-                            <li class="flex justify-between">
+                            <li class="flex justify-between gap-2">
                                 <span>• ${i.name} ${i.note ? `(${i.note})` : ''} x${i.qty}</span>
-                                <span class="font-semibold">${(i.price * i.qty).toLocaleString()} ฿</span>
+                                <span class="font-semibold shrink-0">${(i.price * i.qty).toLocaleString()} ฿</span>
                             </li>
                         `).join('')}
                     </ul>
-                    <div class="border-t pt-2 flex flex-wrap justify-between text-sm text-gray-700">
+                    <div class="border-t pt-2 flex flex-wrap justify-between gap-2 text-gray-700 scaled-text-sm">
                         <div>ส่วนลด: <span class="text-red-600 font-semibold">${bill.discount} ฿</span> | รับมา: ${bill.received} ฿ | ทอน: ${bill.change} ฿</div>
-                        <div class="font-bold text-[#2e7d32] scaled-text-base">ยอดสุทธิ: ${bill.net.toLocaleString()} บาท</div>
+                        <div class="font-bold text-[#2e7d32] scaled-text-lg">ยอดสุทธิ: ${bill.net.toLocaleString()} บาท</div>
                     </div>
                 </div>
             `).join('');
@@ -929,7 +945,7 @@
             const container = document.getElementById('manage-category-tabs');
             container.innerHTML = CATEGORIES.map(cat => {
                 const active = cat === manageCategory;
-                return `<button onclick="selectManageCategory('${cat}')" class="px-3 py-1.5 rounded-xl font-bold whitespace-nowrap text-sm ${active ? 'bg-[#5d4037] text-white' : 'bg-white text-[#5d4037] border'}">${cat}</button>`;
+                return `<button onclick="selectManageCategory('${cat}')" class="px-3 py-1.5 rounded-xl font-bold whitespace-nowrap scaled-text-sm ${active ? 'bg-[#5d4037] text-white' : 'bg-white text-[#5d4037] border'}">${cat}</button>`;
             }).join('');
         }
 
@@ -947,17 +963,17 @@
                 <div class="bg-white rounded-xl p-3 border border-[#d7ccc8] flex items-center justify-between gap-2 shadow-sm">
                     <div class="flex items-center gap-2 min-w-0">
                         <div class="flex flex-col gap-1">
-                            <button onclick="moveMenu('${item.id}', -1)" ${idx === 0 ? 'disabled class="opacity-30 px-2 py-0.5 bg-gray-200 rounded text-xs"' : 'class="px-2 py-0.5 bg-gray-200 hover:bg-gray-300 rounded text-xs font-bold"'}>▲</button>
-                            <button onclick="moveMenu('${item.id}', 1)" ${idx === catItems.length - 1 ? 'disabled class="opacity-30 px-2 py-0.5 bg-gray-200 rounded text-xs"' : 'class="px-2 py-0.5 bg-gray-200 hover:bg-gray-300 rounded text-xs font-bold"'}>▼</button>
+                            <button onclick="moveMenu('${item.id}', -1)" ${idx === 0 ? 'disabled class="opacity-30 px-2 py-0.5 bg-gray-200 rounded scaled-text-xs"' : 'class="px-2 py-0.5 bg-gray-200 hover:bg-gray-300 rounded scaled-text-xs font-bold"'}>▲</button>
+                            <button onclick="moveMenu('${item.id}', 1)" ${idx === catItems.length - 1 ? 'disabled class="opacity-30 px-2 py-0.5 bg-gray-200 rounded scaled-text-xs"' : 'class="px-2 py-0.5 bg-gray-200 hover:bg-gray-300 rounded scaled-text-xs font-bold"'}>▼</button>
                         </div>
                         <div class="min-w-0">
                             <p class="font-bold truncate scaled-text-base">${item.name}</p>
-                            <p class="text-sm text-[#e65100] font-semibold">${item.isCustom ? 'กรอกราคาเอง' : item.price + ' บาท'} ${item.hasSweet ? '<span class="text-xs text-gray-500 font-normal">(เลือกหวานได้)</span>' : ''}</p>
+                            <p class="scaled-text-sm text-[#e65100] font-semibold">${item.isCustom ? 'กรอกราคาเอง' : item.price + ' บาท'} ${item.hasSweet ? '<span class="scaled-text-xs text-gray-500 font-normal">(เลือกหวานได้)</span>' : ''}</p>
                         </div>
                     </div>
                     <div class="flex gap-1.5 shrink-0">
-                        <button onclick="openEditMenuModal('${item.id}')" class="px-3 py-1.5 bg-[#ffca28] rounded-lg text-sm font-bold">แก้ไข</button>
-                        <button onclick="deleteMenuItem('${item.id}')" class="px-3 py-1.5 bg-red-100 text-red-700 rounded-lg text-sm font-bold">ลบ</button>
+                        <button onclick="openEditMenuModal('${item.id}')" class="px-3 py-1.5 bg-[#ffca28] rounded-lg scaled-text-sm font-bold">แก้ไข</button>
+                        <button onclick="deleteMenuItem('${item.id}')" class="px-3 py-1.5 bg-red-100 text-red-700 rounded-lg scaled-text-sm font-bold">ลบ</button>
                     </div>
                 </div>
             `).join('');
